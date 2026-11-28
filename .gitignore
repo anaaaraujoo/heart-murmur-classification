@@ -1,3 +1,6 @@
 data/*
-!data/.gitkeep
 .venv
+!data/bonus_data/.gitkeep
+mlruns/
+mlartifacts/
+mlflow.db*
