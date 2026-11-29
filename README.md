@@ -41,6 +41,6 @@ After setup, run from the repository root without changing the installed environ
 uv run --no-sync mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
-Open http://127.0.0.1:5000. The stored artifact paths are relative to the repository root.
+Open <http://127.0.0.1:5000>. The stored artifact paths are relative to the repository root.
 
 Stop training before committing the database and artifacts together.
