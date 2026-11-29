@@ -39,3 +39,17 @@ Or, using uv:
 uv venv
 uv pip install -r requirements.txt
 ```
+
+## Experiment results
+
+`mlflow.db` and `mlruns/` contain the experiment history, metrics, plots, predictions and saved models. Keep both together.
+
+With MLflow 3.18.0 installed, run from the repository root:
+
+```bash
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+Open http://127.0.0.1:5000. The stored artifact paths are relative to the repository root.
+
+Stop training before committing the database and artifacts together.
