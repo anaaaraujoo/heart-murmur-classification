@@ -4,6 +4,8 @@ Patient-level heart murmur classification with CNNs, BiLSTMs, and a CRNN ensembl
 
 - [Presentation slides (PDF)](presentation_slides.pdf)
 - [Group self-assessment (XLSX)](AC2_2627_GroupEvaluation.xlsx)
+- Competition predictions from the CRNN ensemble: [`PL1_G06_test_results.csv`](PL1_G06_test_results.csv).
+
 
 ## Setup
 
@@ -39,8 +41,9 @@ The CNN and attention experiments reported in MLflow were run on an NVIDIA GeFor
 ## Run the notebooks
 
 1. Run `pre_processment.ipynb` through the CNN export in cell 32.
-2. For CNN training, run `cnn.ipynb` first. For attention with a frozen encoder, set `cnn_run_id` to the matching CNN cross-validation run. For BiLSTM or CRNN training, run the corresponding notebook and set `RETRAIN = True` to train from scratch.
-3. To reproduce the reported CNN and hierarchical results from the saved MLflow checkpoints, follow the **saved CV checkpoint** instructions at the top of the two final notebooks. Use CNN `fold_2` with masking and hierarchical attention `fold_5` without encoder masking.
+2. Run `cnn.ipynb` to train the CNN. For frozen-encoder attention training, set `cnn_run_id` to the matching CNN cross-validation run.
+3. To reproduce the reported CNN and hierarchical attention test results, follow the **saved CV checkpoint** instructions in `cnn_final.ipynb` and `cnn_attention_final.ipynb`. Use the masked CNN `fold_2` and hierarchical attention `fold_5` with an encoder trained without masking.
+4. For log-Mel BiLSTM, envelope BiLSTM, or CNN–BiLSTM, run `bilstm_v1_paper_results.ipynb`, `bilstm_v2_paper_results.ipynb`, or `ensemble_paper_results.ipynb`, respectively. Set `RETRAIN = True` to train from scratch. For CNN–BiLSTM, keep `QUICK_TEST = False` and `RUN_TEST_EVAL = True`. The test sections average predictions from the five fold models.
 
 ## Results
 
@@ -53,5 +56,3 @@ uv run mlflow ui
 ```
 
 Open <http://127.0.0.1:5000> in your browser.
-
-Competition predictions from the CRNN ensemble: [`PL1_G06_test_results.csv`](PL1_G06_test_results.csv).
