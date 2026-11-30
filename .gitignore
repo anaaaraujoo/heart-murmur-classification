@@ -1,3 +1,8 @@
 data/*
-!data/.gitkeep
 .venv
+__pycache__/
+!data/bonus_data/.gitkeep
+mlartifacts/
+mlflow.db*
+!mlflow.db
+models/
