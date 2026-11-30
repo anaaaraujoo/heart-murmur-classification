@@ -44,3 +44,17 @@ uv run --no-sync mlflow ui --backend-store-uri sqlite:///mlflow.db
 Open <http://127.0.0.1:5000>. The stored artifact paths are relative to the repository root.
 
 Stop training before committing the database and artifacts together.
+
+## Reproduce the CNN comparison
+
+1. If the processed files are missing, run `pre_processment.ipynb` through cell 32 to build the CNN arrays and patient-grouped splits from the public dataset.
+2. With the saved models in `mlruns/`, run the cells below from top to bottom in a fresh kernel for each notebook. These cells evaluate the saved CV checkpoints without retraining. Cell numbers count Markdown cells from 1.
+
+| Model on the slide | Notebook and cells | Source fold run |
+|---|---|---|
+| CNN baseline with training-only time–frequency masking, fold 2 | `cnn_final.ipynb`: 2–4, 10, 13–16 | `b16a11e6ab9847189558ecc01868f791` |
+| Hierarchical ABMIL with a frozen CNN trained without masking, fold 5 | `cnn_attention_final.ipynb`: 2–4, 7, 10, 13–16 | `485981249a0246f7a5aeaf9c3495a1ee` |
+
+Both checkpoints scored `test_patient_wa = 0.8060941828` on the same 189 reserved-test patients. In each source run, `test_confusion_matrix.png` shows the test counts with predicted labels on rows and true labels on columns, ordered Present, Unknown, Absent. The `test_evaluation_run_id` tag links to the evaluation run that stores the per-patient predictions.
+
+For training, run `cnn.ipynb` with filtered 64-Mel inputs, channel labels, BatchNorm, Adam `1e-4`, batch size 24, and `logits = True`. Enable `time_frequency_masking` for the CNN baseline. To train the hierarchy, run `cnn_patient_attention.ipynb` with `frozen_cnn = True` and `augmentation = "none"`. It uses the corresponding no-masking CNN checkpoint for each fold. To regenerate those encoders too, first run `cnn.ipynb` with `augmentation = "none"` and use the new CNN CV parent ID in `cnn_patient_attention.ipynb`.
